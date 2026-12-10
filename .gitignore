@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Generated build files
+dist/
+dist-electron/
+release/
+
+# SQLite databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.backup
+*.bak
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Test output
+coverage/
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS files
+Desktop.ini
+
+# Leftover GitHub Desktop folder
+Shri Krishna Dental Clinic Management System/
