@@ -7,6 +7,9 @@ import type {
   AppointmentStatus,
   BillInput,
   ClinicSettings,
+  Expense,
+  ExpenseFilters,
+  ExpenseInput,
   PatientInput,
   PaymentInput,
   RefundInput,
@@ -122,6 +125,12 @@ export const clinicApi = {
       paymentMode?: string;
       search?: string;
     }) => invoke<string | null>(IPC_CHANNELS.PAYMENTS_EXPORT_CSV, filters),
+  },
+  expenses: {
+    list: (filters?: ExpenseFilters) => invoke<Expense[]>(IPC_CHANNELS.EXPENSES_LIST, filters),
+    create: (input: ExpenseInput) => invoke<Expense>(IPC_CHANNELS.EXPENSES_CREATE, input),
+    update: (id: number, input: ExpenseInput) =>
+      invoke<Expense>(IPC_CHANNELS.EXPENSES_UPDATE, id, input),
   },
   receipts: {
     list: (filters?: { patientId?: number; billId?: number; search?: string }) =>

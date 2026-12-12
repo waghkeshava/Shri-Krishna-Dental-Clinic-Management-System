@@ -17,6 +17,9 @@ import type {
   DashboardData,
   Doctor,
   DuplicatePatientMatch,
+  Expense,
+  ExpenseFilters,
+  ExpenseInput,
   PatientInput,
   PatientWithFinancials,
   Payment,
@@ -189,6 +192,11 @@ export interface ClinicApi {
       paymentMode?: string;
       search?: string;
     }) => Promise<string | null>;
+  };
+  expenses: {
+    list: (filters?: ExpenseFilters) => Promise<Expense[]>;
+    create: (input: ExpenseInput) => Promise<Expense>;
+    update: (id: number, input: ExpenseInput) => Promise<Expense>;
   };
   receipts: {
     list: (filters?: { patientId?: number; billId?: number; search?: string }) => Promise<Receipt[]>;

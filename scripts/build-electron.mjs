@@ -16,7 +16,7 @@ async function buildElectron() {
     target: 'node22',
     format: 'cjs',
     outfile: path.join(outDir, 'main/index.js'),
-    external: ['electron', 'better-sqlite3', 'pdfkit', 'exceljs'],
+    external: ['electron', 'better-sqlite3', 'pdfkit'],
     sourcemap: false,
     alias: {
       '@shared': path.join(root, 'src/shared'),

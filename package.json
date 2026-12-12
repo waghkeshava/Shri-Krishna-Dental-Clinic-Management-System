@@ -16,8 +16,8 @@
     "dist": "npm run build && electron-builder --win nsis"
   },
   "dependencies": {
+    "call-bind-apply-helpers": "^1.0.2",
     "clsx": "^2.1.1",
-    "exceljs": "^4.4.0",
     "lucide-react": "^0.475.0",
     "pdfkit": "^0.16.0",
     "recharts": "^2.15.1",
@@ -30,6 +30,7 @@
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
+    "exceljs": "^4.4.0",
     "electron": "^39.2.0",
     "electron-builder": "^25.1.8",
     "esbuild": "^0.25.0",

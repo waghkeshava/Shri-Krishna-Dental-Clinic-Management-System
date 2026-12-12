@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 
-export const CURRENT_SCHEMA_VERSION = 1;
+export const CURRENT_SCHEMA_VERSION = 2;
 
 interface Migration {
   version: number;
@@ -238,6 +238,38 @@ const migrations: Migration[] = [
         CREATE INDEX IF NOT EXISTS idx_refunds_bill ON Refunds(bill_id);
         CREATE INDEX IF NOT EXISTS idx_receipts_patient ON Receipts(patient_id);
         CREATE INDEX IF NOT EXISTS idx_audit_created ON AuditLogs(created_at);
+      `);
+    },
+  },
+  {
+    version: 2,
+    name: 'clinic_expenses',
+    up: (db) => {
+      db.exec(`
+        CREATE TABLE Expenses (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          expense_code TEXT NOT NULL UNIQUE,
+          category TEXT NOT NULL CHECK(category IN (
+            'Maintenance',
+            'Materials',
+            'Tools & Equipment',
+            'Assistant Wages',
+            'Sweeper Wages',
+            'Other'
+          )),
+          description TEXT NOT NULL,
+          payee TEXT NOT NULL DEFAULT '',
+          expense_date TEXT NOT NULL,
+          amount_paise INTEGER NOT NULL CHECK(amount_paise > 0),
+          payment_mode TEXT NOT NULL CHECK(payment_mode IN ('Cash', 'UPI', 'Debit Card', 'Credit Card', 'Bank Transfer', 'Other')),
+          reference_number TEXT NOT NULL DEFAULT '',
+          notes TEXT NOT NULL DEFAULT '',
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+
+        CREATE INDEX idx_expenses_date ON Expenses(expense_date);
+        CREATE INDEX idx_expenses_category_date ON Expenses(category, expense_date);
       `);
     },
   },

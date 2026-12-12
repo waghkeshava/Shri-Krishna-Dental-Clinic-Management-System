@@ -49,6 +49,11 @@ export const IPC_CHANNELS = {
   REFUNDS_LIST: 'refunds:list',
   REFUNDS_CREATE: 'refunds:create',
 
+  // Expenses
+  EXPENSES_LIST: 'expenses:list',
+  EXPENSES_CREATE: 'expenses:create',
+  EXPENSES_UPDATE: 'expenses:update',
+
   // Receipts
   RECEIPTS_LIST: 'receipts:list',
   RECEIPTS_GET_BY_PAYMENT: 'receipts:getByPayment',

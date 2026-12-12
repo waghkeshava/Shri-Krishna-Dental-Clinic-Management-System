@@ -49,10 +49,16 @@ The application opens directly into the **Dashboard**, showing live clinic figur
 2. **Collection Rule:** Collection totals are always computed by the actual **Payment Date** (not the Bill Date). For example, an October bill paid in November appears in November's collection.
 3. Export any report to **PDF**, **Excel (.xlsx)**, **CSV**, or **Print**.
 
-### H. Backup & Restore
+### H. Clinic Expenses
+1. Open **Expenses** and click **Add Expense** to record a clinic payment.
+2. Select **Maintenance**, **Materials**, **Tools & Equipment**, **Assistant Wages**, **Sweeper Wages**, or **Other**.
+3. Enter the date, item or reason, amount, and payment mode. Enter the staff member's name for assistant or sweeper wages; vendor/payee is optional for other categories.
+4. Filter the ledger by date, category, or search text. The totals show the matching records. Use **Edit** to correct an entry; changes are recorded in the Audit Trail.
+
+### I. Backup & Restore
 1. Open **Backup & Restore**.
 2. Click **Save to Clinic Backups** or **Save to Computer / USB Drive...** to create a WAL-safe SQLite backup.
 3. To restore, select any `.db` or `.sqlite` backup file. The application verifies SQLite integrity and schema compatibility, automatically creates a safety backup of your current database first, and preserves your original backup file.
 
-### I. Settings
+### J. Settings
 - Edit Clinic Name, Primary Doctor Name, Address, Contact Number, Email, Currency, Date Format (`DD-MM-YYYY`), Receipt Format (`A4`/`A5`), Receipt Header/Footer notes, Clinic Logo, Consulting Doctors, and inspect the Audit Trail.

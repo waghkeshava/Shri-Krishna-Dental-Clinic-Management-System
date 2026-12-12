@@ -9,6 +9,7 @@ import {
   FileSpreadsheet,
   History,
   LayoutDashboard,
+  Receipt,
   Settings,
   Stethoscope,
   Users,
@@ -25,6 +26,7 @@ export type NavKey =
   | 'billing'
   | 'payments'
   | 'payment-history'
+  | 'expenses'
   | 'reports'
   | 'backup'
   | 'settings';
@@ -38,6 +40,7 @@ export const NAV_ITEMS: { key: NavKey; label: string; icon: React.ComponentType<
   { key: 'billing', label: 'Billing', icon: FileSpreadsheet },
   { key: 'payments', label: 'Payments', icon: CreditCard },
   { key: 'payment-history', label: 'Payment History', icon: History },
+  { key: 'expenses', label: 'Expenses', icon: Receipt },
   { key: 'reports', label: 'Reports & Analytics', icon: BarChart3 },
   { key: 'backup', label: 'Backup & Restore', icon: DatabaseBackup },
   { key: 'settings', label: 'Settings', icon: Settings },

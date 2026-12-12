@@ -62,6 +62,7 @@ import {
   listPayments,
   listRefunds,
 } from '../services/paymentService';
+import { createExpense, listExpenses, updateExpense } from '../services/expenseService';
 import {
   generateReceiptPdf,
   getReceiptById,
@@ -429,6 +430,18 @@ export function registerIpcHandlers(ctx: AppRuntimeContext): void {
       if (res.canceled || !res.filePath) return null;
       return exportPaymentsCsv(payments, settings, res.filePath);
     }
+  );
+
+  // Expenses
+  handle(IPC_CHANNELS.EXPENSES_LIST, (filters?: Parameters<typeof listExpenses>[1]) =>
+    listExpenses(ctx.getDb(), filters)
+  );
+  handle(IPC_CHANNELS.EXPENSES_CREATE, (input: Parameters<typeof createExpense>[1]) =>
+    createExpense(ctx.getDb(), input)
+  );
+  handle(
+    IPC_CHANNELS.EXPENSES_UPDATE,
+    (id: number, input: Parameters<typeof updateExpense>[2]) => updateExpense(ctx.getDb(), id, input)
   );
 
   // Backup & Restore

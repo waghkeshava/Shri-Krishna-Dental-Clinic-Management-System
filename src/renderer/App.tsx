@@ -12,6 +12,7 @@ import { DailyRecordsPage } from './pages/DailyRecordsPage';
 import { BillingPage } from './pages/BillingPage';
 import { PaymentsPage } from './pages/PaymentsPage';
 import { PaymentHistoryPage } from './pages/PaymentHistoryPage';
+import { ExpensesPage } from './pages/ExpensesPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { BackupRestorePage } from './pages/BackupRestorePage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -129,6 +130,7 @@ const ClinicAppShell: React.FC = () => {
             {activePage === 'payment-history' && (
               <PaymentHistoryPage settings={settings} onOpenPatient={handleOpenPatient} />
             )}
+            {activePage === 'expenses' && <ExpensesPage settings={settings} />}
             {activePage === 'reports' && (
               <ReportsPage settings={settings} onOpenPatient={handleOpenPatient} />
             )}

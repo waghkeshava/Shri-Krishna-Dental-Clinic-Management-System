@@ -3,6 +3,13 @@ export type VisitStatus = 'Planned' | 'In Progress' | 'Completed' | 'On Hold' | 
 export type AppointmentStatus = 'Scheduled' | 'Rescheduled' | 'Completed' | 'Cancelled' | 'No-Show';
 export type PaymentMode = 'Cash' | 'UPI' | 'Debit Card' | 'Credit Card' | 'Bank Transfer' | 'Other';
 export type PaymentType = 'BillPayment' | 'Advance';
+export type ExpenseCategory =
+  | 'Maintenance'
+  | 'Materials'
+  | 'Tools & Equipment'
+  | 'Assistant Wages'
+  | 'Sweeper Wages'
+  | 'Other';
 export type AdjustmentType = 'DiscountAdjustment' | 'WriteOff' | 'CorrectionAdd' | 'CorrectionSubtract';
 export type RefundSource = 'AllocatedBillPayment' | 'UnallocatedAdvance';
 
@@ -10,6 +17,14 @@ export const TREATMENT_STATUSES: TreatmentStatus[] = ['Planned', 'In Progress', 
 export const VISIT_STATUSES: VisitStatus[] = ['Planned', 'In Progress', 'Completed', 'On Hold', 'Cancelled'];
 export const APPOINTMENT_STATUSES: AppointmentStatus[] = ['Scheduled', 'Rescheduled', 'Completed', 'Cancelled', 'No-Show'];
 export const PAYMENT_MODES: PaymentMode[] = ['Cash', 'UPI', 'Debit Card', 'Credit Card', 'Bank Transfer', 'Other'];
+export const EXPENSE_CATEGORIES: ExpenseCategory[] = [
+  'Maintenance',
+  'Materials',
+  'Tools & Equipment',
+  'Assistant Wages',
+  'Sweeper Wages',
+  'Other',
+];
 
 export interface ClinicSettings {
   clinicName: string;
@@ -346,6 +361,39 @@ export interface RefundInput {
   referenceNumber?: string;
   reason: string;
   notes?: string;
+}
+
+export interface Expense {
+  id: number;
+  expenseCode: string;
+  category: ExpenseCategory;
+  description: string;
+  payee: string;
+  expenseDate: string;
+  amountPaise: number;
+  paymentMode: PaymentMode;
+  referenceNumber: string;
+  notes: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ExpenseInput {
+  category: ExpenseCategory;
+  description: string;
+  payee?: string;
+  expenseDate: string;
+  amountPaise: number;
+  paymentMode: PaymentMode;
+  referenceNumber?: string;
+  notes?: string;
+}
+
+export interface ExpenseFilters {
+  startDate?: string;
+  endDate?: string;
+  category?: ExpenseCategory | 'All';
+  search?: string;
 }
 
 export interface Receipt {

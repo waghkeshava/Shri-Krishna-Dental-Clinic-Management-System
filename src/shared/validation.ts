@@ -5,6 +5,8 @@ import {
   AppointmentInput,
   BillInput,
   ClinicSettings,
+  EXPENSE_CATEGORIES,
+  ExpenseInput,
   PAYMENT_MODES,
   PatientInput,
   PaymentInput,
@@ -283,6 +285,39 @@ export function validateRefundInput(input: RefundInput): RefundInput {
     refundSource: input.refundSource,
     referenceNumber: cleanString(input.referenceNumber, 120),
     reason,
+    notes: cleanString(input.notes, 1000),
+  };
+}
+
+export function validateExpenseInput(input: ExpenseInput): ExpenseInput {
+  if (!EXPENSE_CATEGORIES.includes(input.category)) {
+    throw new ValidationError('Invalid expense category.');
+  }
+  if (!PAYMENT_MODES.includes(input.paymentMode)) {
+    throw new ValidationError('Invalid expense payment mode.');
+  }
+
+  const description = cleanString(input.description, 240);
+  if (!description) {
+    throw new ValidationError('Expense description is required.');
+  }
+
+  const payee = cleanString(input.payee, 160);
+  if (
+    (input.category === 'Assistant Wages' || input.category === 'Sweeper Wages') &&
+    !payee
+  ) {
+    throw new ValidationError('Enter the staff member name for wage expenses.');
+  }
+
+  return {
+    category: input.category,
+    description,
+    payee,
+    expenseDate: assertIsoDate(input.expenseDate, 'Expense date'),
+    amountPaise: assertPositiveInt(input.amountPaise, 'Expense amount'),
+    paymentMode: input.paymentMode,
+    referenceNumber: cleanString(input.referenceNumber, 120),
     notes: cleanString(input.notes, 1000),
   };
 }
